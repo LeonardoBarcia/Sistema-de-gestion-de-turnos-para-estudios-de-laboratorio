@@ -1,0 +1,52 @@
+<div class="max-w-lg mx-auto bg-white shadow-lg rounded-xl p-8">
+  <h2 class="text-2xl mb-6 font-semibold text-blue-800 text-center">Alta de Turno</h2>
+  <form class="space-y-5" (ngSubmit)="onSubmit()">
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700">Paciente</label>
+      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+              [(ngModel)]="turnoForm.paciente_id" name="paciente_id" required>
+        <option value="">Seleccione un paciente</option>
+        @for (p of pacientes; track p.id) {
+          <option [value]="p.id">{{ p.nombre_completo }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700">Estudio</label>
+      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+              [(ngModel)]="turnoForm.estudio_id" name="estudio_id" required>
+        <option value="">Seleccione un estudio</option>
+        @for (e of estudios; track e.id) {
+          <option [value]="e.id">{{ e.nombre_estudio }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700">Extractor</label>
+      <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+              [(ngModel)]="turnoForm.extractor_id" name="extractor_id" required>
+        <option value="">Seleccione un extractor</option>
+        @for (x of extractores; track x.id) {
+          <option [value]="x.id">{{ x.nombre_completo }}</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700">Fecha y Hora</label>
+      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+             type="datetime-local" [(ngModel)]="turnoForm.fechaHora" name="fechaHora" required />
+      <div class="text-xs text-gray-400 mt-1">Horario válido: 07:00 - 10:45</div>
+    </div>
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700">Observaciones</label>
+      <input class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" 
+             type="text" [(ngModel)]="turnoForm.observaciones" name="observaciones" />
+    </div>
+    <div class="flex gap-3">
+      <button class="flex-1 bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition-colors font-semibold" 
+              type="submit">Guardar Turno</button>
+      <button class="flex-1 bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors font-semibold" 
+              type="button" (click)="limpiarFormulario()">Limpiar</button>
+    </div>
+  </form>
+</div>
